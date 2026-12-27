@@ -1,0 +1,136 @@
+{
+  "slug": "the-wonderful-wizard-of-oz",
+  "name": "The Wonderful Wizard of Oz",
+  "author": "L. Frank Baum",
+  "year": 1900,
+  "genres": "Fantasy,Children’s Literature,Classic",
+  "summary": "A cyclone carries Dorothy and her dog Toto from Kansas to the Land of Oz, where she sets out along the road of yellow brick to ask a great wizard for the way home.",
+  "source": "https://www.gutenberg.org/cache/epub/55/pg55.txt",
+  "chapters": [
+    {
+      "number": 0,
+      "name": "Introduction",
+      "file": "00.html"
+    },
+    {
+      "number": 1,
+      "name": "Chapter 1: The Cyclone",
+      "file": "01.html"
+    },
+    {
+      "number": 2,
+      "name": "Chapter 2: The Council with the Munchkins",
+      "file": "02.html"
+    },
+    {
+      "number": 3,
+      "name": "Chapter 3: How Dorothy Saved the Scarecrow",
+      "file": "03.html"
+    },
+    {
+      "number": 4,
+      "name": "Chapter 4: The Road Through the Forest",
+      "file": "04.html"
+    },
+    {
+      "number": 5,
+      "name": "Chapter 5: The Rescue of the Tin Woodman",
+      "file": "05.html"
+    },
+    {
+      "number": 6,
+      "name": "Chapter 6: The Cowardly Lion",
+      "file": "06.html"
+    },
+    {
+      "number": 7,
+      "name": "Chapter 7: The Journey to the Great Oz",
+      "file": "07.html"
+    },
+    {
+      "number": 8,
+      "name": "Chapter 8: The Deadly Poppy Field",
+      "file": "08.html"
+    },
+    {
+      "number": 9,
+      "name": "Chapter 9: The Queen of the Field Mice",
+      "file": "09.html"
+    },
+    {
+      "number": 10,
+      "name": "Chapter 10: The Guardian of the Gate",
+      "file": "10.html"
+    },
+    {
+      "number": 11,
+      "name": "Chapter 11: The Wonderful City of Oz",
+      "file": "11.html"
+    },
+    {
+      "number": 12,
+      "name": "Chapter 12: The Search for the Wicked Witch",
+      "file": "12.html"
+    },
+    {
+      "number": 13,
+      "name": "Chapter 13: The Rescue",
+      "file": "13.html"
+    },
+    {
+      "number": 14,
+      "name": "Chapter 14: The Winged Monkeys",
+      "file": "14.html"
+    },
+    {
+      "number": 15,
+      "name": "Chapter 15: The Discovery of Oz, the Terrible",
+      "file": "15.html"
+    },
+    {
+      "number": 16,
+      "name": "Chapter 16: The Magic Art of the Great Humbug",
+      "file": "16.html"
+    },
+    {
+      "number": 17,
+      "name": "Chapter 17: How the Balloon Was Launched",
+      "file": "17.html"
+    },
+    {
+      "number": 18,
+      "name": "Chapter 18: Away to the South",
+      "file": "18.html"
+    },
+    {
+      "number": 19,
+      "name": "Chapter 19: Attacked by the Fighting Trees",
+      "file": "19.html"
+    },
+    {
+      "number": 20,
+      "name": "Chapter 20: The Dainty China Country",
+      "file": "20.html"
+    },
+    {
+      "number": 21,
+      "name": "Chapter 21: The Lion Becomes the King of Beasts",
+      "file": "21.html"
+    },
+    {
+      "number": 22,
+      "name": "Chapter 22: The Country of the Quadlings",
+      "file": "22.html"
+    },
+    {
+      "number": 23,
+      "name": "Chapter 23: Glinda The Good Witch Grants Dorothy’s Wish",
+      "file": "23.html"
+    },
+    {
+      "number": 24,
+      "name": "Chapter 24: Home Again",
+      "file": "24.html"
+    }
+  ]
+}

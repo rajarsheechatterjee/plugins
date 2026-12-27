@@ -1,0 +1,71 @@
+{
+  "slug": "alices-adventures-in-wonderland",
+  "name": "Alice’s Adventures in Wonderland",
+  "author": "Lewis Carroll",
+  "year": 1865,
+  "genres": "Fantasy,Children’s Literature,Classic",
+  "summary": "Bored on a riverbank, Alice follows a waistcoat-wearing White Rabbit down a hole and into a land where size, manners and logic refuse to behave.",
+  "source": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+  "chapters": [
+    {
+      "number": 1,
+      "name": "Chapter 1: Down the Rabbit-Hole",
+      "file": "01.html"
+    },
+    {
+      "number": 2,
+      "name": "Chapter 2: The Pool of Tears",
+      "file": "02.html"
+    },
+    {
+      "number": 3,
+      "name": "Chapter 3: A Caucus-Race and a Long Tale",
+      "file": "03.html"
+    },
+    {
+      "number": 4,
+      "name": "Chapter 4: The Rabbit Sends in a Little Bill",
+      "file": "04.html"
+    },
+    {
+      "number": 5,
+      "name": "Chapter 5: Advice from a Caterpillar",
+      "file": "05.html"
+    },
+    {
+      "number": 6,
+      "name": "Chapter 6: Pig and Pepper",
+      "file": "06.html"
+    },
+    {
+      "number": 7,
+      "name": "Chapter 7: A Mad Tea-Party",
+      "file": "07.html"
+    },
+    {
+      "number": 8,
+      "name": "Chapter 8: The Queen’s Croquet-Ground",
+      "file": "08.html"
+    },
+    {
+      "number": 9,
+      "name": "Chapter 9: The Mock Turtle’s Story",
+      "file": "09.html"
+    },
+    {
+      "number": 10,
+      "name": "Chapter 10: The Lobster Quadrille",
+      "file": "10.html"
+    },
+    {
+      "number": 11,
+      "name": "Chapter 11: Who Stole the Tarts?",
+      "file": "11.html"
+    },
+    {
+      "number": 12,
+      "name": "Chapter 12: Alice’s Evidence",
+      "file": "12.html"
+    }
+  ]
+}

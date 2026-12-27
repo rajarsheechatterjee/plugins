@@ -1,0 +1,96 @@
+{
+  "slug": "the-time-machine",
+  "name": "The Time Machine",
+  "author": "H. G. Wells",
+  "year": 1895,
+  "genres": "Science Fiction,Adventure,Classic",
+  "summary": "An inventor tells his sceptical dinner guests of a journey to the year 802,701, where humanity has split into the gentle Eloi and the unseen Morlocks.",
+  "source": "https://www.gutenberg.org/cache/epub/35/pg35.txt",
+  "chapters": [
+    {
+      "number": 1,
+      "name": "Chapter 1: Introduction",
+      "file": "01.html"
+    },
+    {
+      "number": 2,
+      "name": "Chapter 2: The Machine",
+      "file": "02.html"
+    },
+    {
+      "number": 3,
+      "name": "Chapter 3: The Time Traveller Returns",
+      "file": "03.html"
+    },
+    {
+      "number": 4,
+      "name": "Chapter 4: Time Travelling",
+      "file": "04.html"
+    },
+    {
+      "number": 5,
+      "name": "Chapter 5: In the Golden Age",
+      "file": "05.html"
+    },
+    {
+      "number": 6,
+      "name": "Chapter 6: The Sunset of Mankind",
+      "file": "06.html"
+    },
+    {
+      "number": 7,
+      "name": "Chapter 7: A Sudden Shock",
+      "file": "07.html"
+    },
+    {
+      "number": 8,
+      "name": "Chapter 8: Explanation",
+      "file": "08.html"
+    },
+    {
+      "number": 9,
+      "name": "Chapter 9: The Morlocks",
+      "file": "09.html"
+    },
+    {
+      "number": 10,
+      "name": "Chapter 10: When Night Came",
+      "file": "10.html"
+    },
+    {
+      "number": 11,
+      "name": "Chapter 11: The Palace of Green Porcelain",
+      "file": "11.html"
+    },
+    {
+      "number": 12,
+      "name": "Chapter 12: In the Darkness",
+      "file": "12.html"
+    },
+    {
+      "number": 13,
+      "name": "Chapter 13: The Trap of the White Sphinx",
+      "file": "13.html"
+    },
+    {
+      "number": 14,
+      "name": "Chapter 14: The Further Vision",
+      "file": "14.html"
+    },
+    {
+      "number": 15,
+      "name": "Chapter 15: The Time Traveller’s Return",
+      "file": "15.html"
+    },
+    {
+      "number": 16,
+      "name": "Chapter 16: After the Story",
+      "file": "16.html"
+    },
+    {
+      "number": 17,
+      "name": "Epilogue",
+      "file": "17.html"
+    }
+  ]
+}
