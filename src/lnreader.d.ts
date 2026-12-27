@@ -39,5 +39,6 @@ declare namespace Plugin {
     parseNovel(novelPath: string): Promise<SourceNovel>;
     parseChapter(chapterPath: string): Promise<string>;
     searchNovels(searchTerm: string, pageNo: number): Promise<NovelItem[]>;
+    resolveUrl?(path: string, isNovel?: boolean): string;
   }
 }

@@ -3,12 +3,12 @@
 A small plugin repository for [LNReader](https://github.com/lnreader/lnreader)
 with one plugin and three complete public-domain books. The plugin uses the
 same interface as any other LNReader plugin, and loads everything from this
-repository's GitHub Pages site.
+repository's `dist` branch.
 
 ## Repository URL
 
 ```
-https://rajarsheechatterjee.github.io/plugins/plugins.min.json
+https://raw.githubusercontent.com/rajarsheechatterjee/plugins/dist/plugins.min.json
 ```
 
 ## Add it to LNReader
@@ -53,15 +53,15 @@ npm ci
 npm test
 ```
 
-`npm test` builds the site into `dist/` and runs every plugin method against
-it. Other commands:
+`npm test` builds the published files into `dist/` and runs every plugin method
+against them. Other commands:
 
 - `npm run build` builds `dist/`: the repository index, plugin, covers and book
-  pages. Addresses come from the `origin` remote; set `SITE_URL` to override.
+  pages. Addresses come from the `origin` remote.
 - `npm run import:books` recreates `content/` from the source texts.
 
-Pushing to `main` builds, tests and deploys the site. In the repository's
-**Settings → Pages**, **Source** must be set to **GitHub Actions**.
+Pushing to `main` builds and tests the files, then publishes them to the `dist`
+branch. Do not edit that branch by hand.
 
 When changing `src/plugin.ts`, increase `version` so the app offers an update.
 

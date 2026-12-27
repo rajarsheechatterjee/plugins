@@ -1,7 +1,9 @@
-// Builds the GitHub Pages site into dist/:
+// Builds dist/, which the workflow publishes to the dist branch:
 //   plugins.min.json, plugins.json   the repository index LNReader reads
 //   plugins/public-domain-demo.js    the compiled plugin
-//   books/...                        catalogue, covers and chapter pages
+//   books/...                        catalogue, covers and chapters
+//
+// Book pages are Markdown so that GitHub shows them as readable pages.
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,22 +12,9 @@ import ts from 'typescript';
 const root = path.join(import.meta.dirname, '..');
 const content = path.join(root, 'content');
 const dist = path.join(root, 'dist');
+// The branch the workflow publishes dist/ to.
+const BRANCH = 'dist';
 const PLUGIN_FILE = 'plugins/public-domain-demo.js';
-
-/** SITE_URL if set, otherwise the GitHub Pages address of this repository. */
-function getSite() {
-  if (process.env.SITE_URL) {
-    return {
-      siteUrl: process.env.SITE_URL.replace(/\/*$/, '/'),
-      repository: process.env.GITHUB_REPOSITORY ?? getRepository(),
-    };
-  }
-  const repository = process.env.GITHUB_REPOSITORY ?? getRepository();
-  const [owner, name] = repository.split('/');
-  const host = `${owner.toLowerCase()}.github.io`;
-  const folder = name.toLowerCase() === host ? '' : `${name}/`;
-  return { siteUrl: `https://${host}/${folder}`, repository };
-}
 
 function getRepository() {
   const remote = execSync('git remote get-url origin', { cwd: root })
@@ -36,7 +25,9 @@ function getRepository() {
   return `${match[1]}/${match[2]}`;
 }
 
-const { siteUrl, repository } = getSite();
+const repository = process.env.GITHUB_REPOSITORY ?? getRepository();
+const site = `https://github.com/${repository}`;
+const filesUrl = `https://raw.githubusercontent.com/${repository}/${BRANCH}/`;
 
 const write = (file, text) => {
   const target = path.join(dist, file);
@@ -48,27 +39,9 @@ const copy = (from, to) => {
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.copyFileSync(path.join(content, from), target);
 };
+const mdFile = chapter => chapter.file.replace('.html', '.md');
 const escapeHtml = text =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-
-const page = (title, body) => `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(title)}</title>
-<style>
-:root { color-scheme: light dark; }
-body { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; font: 1.1rem/1.6 Georgia, serif; }
-img { max-width: 12rem; height: auto; }
-code { overflow-wrap: anywhere; }
-</style>
-</head>
-<body>
-${body}
-</body>
-</html>
-`;
 
 fs.rmSync(dist, { recursive: true, force: true });
 
@@ -92,30 +65,28 @@ const catalogue = books.map(book => {
       'utf8',
     );
     write(
-      folder + chapter.file,
-      page(
-        `${chapter.name} – ${book.name}`,
-        `<p><a href="./">${escapeHtml(book.name)}</a></p>
+      folder + mdFile(chapter),
+      `[${book.name}](README.md)
+
 <article id="chapter">
 <h2>${escapeHtml(chapter.name)}</h2>
-${text}</article>`,
-      ),
+${text}</article>
+`,
     );
   }
 
   write(
-    `${folder}index.html`,
-    page(
-      book.name,
-      `<p><a href="../../">All books</a></p>
-<h1>${escapeHtml(book.name)}</h1>
-<p>${escapeHtml(book.author)}, ${book.year}</p>
-<img src="cover.png" alt="Cover" width="600" height="900">
-<p>${escapeHtml(book.summary)}</p>
-<ul>
-${book.chapters.map(c => `<li><a href="${c.file}">${escapeHtml(c.name)}</a></li>`).join('\n')}
-</ul>`,
-    ),
+    `${folder}README.md`,
+    `# ${book.name}
+
+${book.author}, ${book.year}
+
+<img src="cover.png" alt="Cover" width="200">
+
+${book.summary}
+
+${book.chapters.map(c => `- [${c.name}](${mdFile(c)})`).join('\n')}
+`,
   );
 
   return {
@@ -127,7 +98,7 @@ ${book.chapters.map(c => `<li><a href="${c.file}">${escapeHtml(c.name)}</a></li>
     cover: `${folder}cover.png`,
     chapters: book.chapters.map(chapter => ({
       name: chapter.name,
-      path: folder + chapter.file,
+      path: folder + mdFile(chapter),
       chapterNumber: chapter.number,
     })),
   };
@@ -137,7 +108,9 @@ write('books/index.json', JSON.stringify(catalogue));
 // Plugin: ES5 and CommonJS, as lnreader-plugins compiles its own plugins.
 const source = fs
   .readFileSync(path.join(root, 'src/plugin.ts'), 'utf8')
-  .replace('__SITE_URL__', siteUrl);
+  .replace('__SITE__', site)
+  .replace('__FILES_URL__', filesUrl)
+  .replace('__BRANCH__', BRANCH);
 const { outputText } = ts.transpileModule(source, {
   compilerOptions: {
     target: ts.ScriptTarget.ES5,
@@ -161,35 +134,38 @@ const index = [
     site: plugin.site,
     lang: 'English',
     version: plugin.version,
-    url: siteUrl + PLUGIN_FILE,
-    iconUrl: siteUrl + plugin.icon,
+    url: filesUrl + PLUGIN_FILE,
+    iconUrl: filesUrl + plugin.icon,
   },
 ];
 write('plugins.min.json', JSON.stringify(index));
 write('plugins.json', JSON.stringify(index, null, 2) + '\n');
 
 write(
-  'index.html',
-  page(
-    plugin.name,
-    `<h1>${plugin.name}</h1>
-<p>A plugin repository for LNReader with three public-domain books.</p>
-<p>Repository URL:<br><code>${siteUrl}plugins.min.json</code></p>
-<ul>
-${catalogue.map(b => `<li><a href="${b.path}">${escapeHtml(b.name)}</a>, ${escapeHtml(b.author)}</li>`).join('\n')}
-</ul>
-<p><a href="https://github.com/${repository}#readme">Instructions and sources</a> ·
-<a href="https://github.com/${repository}/issues/new">Report content</a></p>`,
-  ),
+  'README.md',
+  `# ${plugin.name}
+
+These files are generated from the main branch. See the
+[instructions and sources](${site}#readme), or
+[report content](${site}/issues/new).
+
+Repository URL for LNReader:
+
+\`\`\`
+${filesUrl}plugins.min.json
+\`\`\`
+
+${catalogue.map(b => `- [${b.name}](${b.path}README.md), ${b.author}`).join('\n')}
+`,
 );
 
 // The books must not carry the source's name, notices or licence text.
 for (const file of fs.readdirSync(dist, { recursive: true })) {
-  if (!/\.(html|json|js)$/.test(file)) continue;
+  if (!/\.(md|json|js)$/.test(file)) continue;
   if (/gutenberg/i.test(fs.readFileSync(path.join(dist, file), 'utf8'))) {
     throw new Error(`${file} still mentions the source text's publisher`);
   }
 }
 
-console.log(`Built ${catalogue.length} books for ${siteUrl}`);
-console.log(`Repository URL: ${siteUrl}plugins.min.json`);
+console.log(`Built ${catalogue.length} books`);
+console.log(`Repository URL: ${filesUrl}plugins.min.json`);

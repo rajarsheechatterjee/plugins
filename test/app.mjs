@@ -1,5 +1,5 @@
 // Stands in for LNReader: loads the built plugin as pluginManager.ts does and
-// serves requests for the Pages site from dist/. Other addresses are refused.
+// serves requests for the published files from dist/. Other addresses are refused.
 import fs from 'node:fs';
 import path from 'node:path';
 import { load } from 'cheerio';
@@ -8,14 +8,15 @@ export const dist = path.join(import.meta.dirname, '..', 'dist');
 export const index = JSON.parse(
   fs.readFileSync(path.join(dist, 'plugins.min.json'), 'utf8'),
 );
-export const site = index[0].site;
+export const filesUrl = index[0].url.replace(/plugins\/[^/]+$/, '');
 export const requests = [];
 
-/** The built file served at a URL, or undefined where Pages would answer 404. */
+/** The built file served at a URL, or undefined where GitHub answers 404. */
 export function fileFor(url) {
-  if (!url.startsWith(site)) throw new Error(`Request outside ${site}: ${url}`);
-  let file = path.join(dist, decodeURIComponent(new URL(url).pathname).slice(new URL(site).pathname.length));
-  if (url.endsWith('/')) file = path.join(file, 'index.html');
+  if (!url.startsWith(filesUrl)) {
+    throw new Error(`Request outside ${filesUrl}: ${url}`);
+  }
+  const file = path.join(dist, url.slice(filesUrl.length));
   return fs.existsSync(file) && fs.statSync(file).isFile() ? file : undefined;
 }
 
